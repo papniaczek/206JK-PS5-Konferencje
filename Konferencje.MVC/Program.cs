@@ -1,6 +1,7 @@
 using Konferencje.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using Konferencje.Infrastructure.Persistence.Seeders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +23,21 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    var seedPassword = app.Configuration["Seed:Password"];
+
+    if (!string.IsNullOrEmpty(seedPassword))
+    {
+        using var scope = app.Services.CreateScope();
+
+        var context = scope.ServiceProvider
+            .GetRequiredService<AppDbContext>();
+
+        DbSeeder.Seed(context, seedPassword);
+    }
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
