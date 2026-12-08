@@ -27,26 +27,33 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                     </li>
-                </ul>
-                <ul class="navbar-nav">
                     @if (User.Identity?.IsAuthenticated == true)
                     {
-                        <li class="nav-item d-flex align-items-center me-2">
-                            <span class="navbar-text text-dark">Witaj, @User.Identity.Name</span>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Events" asp-action="Index">Wydarzenia</a>
+                        </li>
+                    }
+                </ul>
+                <ul class="navbar-nav align-items-sm-center gap-2">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item dropdown">
+                            <span class="navbar-text text-dark">@User.Identity?.Name?.Split(' ')[0]</span>
                         </li>
                         <li class="nav-item">
                             <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                                <button type="submit" class="btn btn-outline-secondary btn-sm my-1">Wyloguj</button>
+                                <button type="submit" class="btn btn-outline-secondary btn-sm">Wyloguj</button>
                             </form>
                         </li>
                     }
                     else
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Logowanie</a>
+                            <a class="btn btn-outline-primary btn-sm" asp-controller="Account" asp-action="Login">Logowanie</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Rejestracja</a>
+                            <a class="btn btn-primary btn-sm" asp-controller="Account"
+                               asp-action="Register">Rejestracja</a>
                         </li>
                     }
                 </ul>
@@ -56,6 +63,13 @@
 </header>
 <div class="container">
     <main role="main" class="pb-3">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
         @RenderBody()
     </main>
 </div>

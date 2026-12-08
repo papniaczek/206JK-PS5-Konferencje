@@ -3,6 +3,7 @@ using Konferencje.Domain.Entities;
 using Konferencje.Domain.Enums;
 using Konferencje.Infrastructure.Persistence;
 using Konferencje.MVC.Models;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
@@ -13,12 +14,19 @@ namespace Konferencje.MVC.Controllers;
 
 public class AccountController : Controller
 {
+    private readonly IAntiforgery _antiforgery;
     private readonly AppDbContext _context;
+    private readonly ILogger<AccountController> _logger;
     private readonly PasswordHasher<User> _passwordHasher = new();
 
-    public AccountController(AppDbContext context)
+    public AccountController(
+        AppDbContext context,
+        IAntiforgery antiforgery,
+        ILogger<AccountController> logger)
     {
         _context = context;
+        _antiforgery = antiforgery;
+        _logger = logger;
     }
 
     [HttpGet]
@@ -86,7 +94,7 @@ public class AccountController : Controller
         var claims = new List<Claim>
         {
             new(ClaimTypes.NameIdentifier, user.Id.ToString()),
-            new(ClaimTypes.Name, $"{user.FirstName} {user.LastName}"),
+            new(ClaimTypes.Name, user.FirstName),
             new(ClaimTypes.Email, user.Email),
             new(ClaimTypes.Role, user.Role.ToString())
         };
@@ -101,11 +109,30 @@ public class AccountController : Controller
         return RedirectToAction("Index", "Home");
     }
 
+    [HttpGet]
+    [ActionName("Logout")]
+    public IActionResult LogoutGet()
+    {
+        return RedirectToAction("Index", "Home");
+    }
+
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
-        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        try
+        {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                await _antiforgery.ValidateRequestAsync(HttpContext);
+                await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Wystąpił błąd podczas wylogowywania użytkownika.");
+            TempData["ErrorMessage"] = "Wystąpił problem podczas wylogowywania. Spróbuj ponownie.";
+        }
+
         return RedirectToAction("Index", "Home");
     }
 }
