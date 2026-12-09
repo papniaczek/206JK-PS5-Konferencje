@@ -1,0 +1,74 @@
+@model Konferencje.Domain.Entities.Event
+@using Konferencje.Domain.Enums
+
+@{
+    ViewData["Title"] = "Dodaj wydarzenie";
+}
+
+<h1 class="mb-4">Dodaj wydarzenie</h1>
+
+<div class="row">
+    <div class="col-lg-8">
+        <form asp-action="Create" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Nazwa wydarzenia</label>
+                <input asp-for="Name" class="form-control" maxlength="100" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Opis</label>
+                <textarea asp-for="Description" class="form-control" rows="4" maxlength="1000"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StartDate" class="form-label">Data rozpoczęcia</label>
+                    <input asp-for="StartDate" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EndDate" class="form-label">Data zakończenia</label>
+                    <input asp-for="EndDate" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Location" class="form-label">Lokalizacja</label>
+                <input asp-for="Location" class="form-control" maxlength="200" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="MaxParticipants" class="form-label">Limit miejsc</label>
+                    <input asp-for="MaxParticipants" type="number" min="1" class="form-control" />
+                    <span asp-validation-for="MaxParticipants" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Type" class="form-label">Typ wydarzenia</label>
+                    <select asp-for="Type" asp-items="Html.GetEnumSelectList<EventType>()" class="form-select"></select>
+                    <span asp-validation-for="Type" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Mode" class="form-label">Tryb wydarzenia</label>
+                    <select asp-for="Mode" asp-items="Html.GetEnumSelectList<EventMode>()" class="form-select"></select>
+                    <span asp-validation-for="Mode" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Zapisz</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Powrót do listy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
