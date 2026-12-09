@@ -1,4 +1,6 @@
+using Konferencje.Application.Interfaces;
 using Konferencje.Infrastructure.Persistence;
+using Konferencje.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +14,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         )
     )
 );
+
+builder.Services.AddScoped<IEventService, EventService>();
 
 var app = builder.Build();
 
