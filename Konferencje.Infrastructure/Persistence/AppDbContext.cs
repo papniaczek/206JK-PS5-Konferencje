@@ -12,6 +12,10 @@ public class AppDbContext : DbContext
     public DbSet<User> Users => Set<User>();
     public DbSet<ParticipantProfile> ParticipantProfiles => Set<ParticipantProfile>();
     public DbSet<EventRegistration> EventRegistrations => Set<EventRegistration>();
+    public DbSet<Event> Events => Set<Event>();
+    public DbSet<Speaker> Speakers => Set<Speaker>();
+    public DbSet<Room> Rooms => Set<Room>();
+    public DbSet<AgendaSession> AgendaSessions => Set<AgendaSession>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -2,8 +2,12 @@ using Konferencje.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Konferencje.Infrastructure.Persistence.Seeders;
+using Konferencje.Application.Interfaces;
+using Konferencje.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddScoped<IAgendaService, AgendaService>();
 
 builder.Services.AddControllersWithViews();
 

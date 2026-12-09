@@ -1,0 +1,60 @@
+@model IEnumerable<Konferencje.Domain.Entities.AgendaSession>
+
+@{
+    ViewData["Title"] = "Agenda wydarzenia";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Harmonogram wydarzenia</h2>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Brak zaplanowanych prelekcji dla tego wydarzenia.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Godziny</th>
+                        <th>Temat prelekcji</th>
+                        <th>Ścieżka</th>
+                        <th>Prelegent</th>
+                        <th>Sala</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-nowrap fw-bold">
+                                @item.StartTime.ToString("HH:mm") – @item.EndTime.ToString("HH:mm")
+                            </td>
+                            <td>
+                                <div>@item.Title</div>
+                                @if (!string.IsNullOrWhiteSpace(item.ShortDescription))
+                                {
+                                    <small class="text-muted">@item.ShortDescription</small>
+                                }
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">@item.TrackName</span>
+                            </td>
+                            <td>
+                                @(item.Speaker != null ? $"{item.Speaker.Name} {item.Speaker.Surname}" : "Brak danych")
+                            </td>
+                            <td>
+                                @(item.Room?.Name ?? "Nie przypisano")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

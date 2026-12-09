@@ -19,8 +19,11 @@ public class AgendaSession : BaseEntity
     [Required][MaxLength(40)] public string TrackName { get; set; } = string.Empty;
     
     [Required] public int EventId { get; set; }
+    public Event? Event { get; set; }
     
     [Required] public int SpeakerId  { get; set; }
-    
+    public Speaker? Speaker { get; set; }
+
     [Required] public int RoomId { get; set; }
+    public Room? Room { get; set; }
 }
