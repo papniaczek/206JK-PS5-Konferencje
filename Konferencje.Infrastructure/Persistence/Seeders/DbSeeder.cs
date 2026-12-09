@@ -59,6 +59,7 @@ public static class DbSeeder
         context.SaveChanges();
 
         SeedParticipantProfiles(context);
+        SeedSpeakers(context);
     }
     
     private static void SeedParticipantProfiles(AppDbContext context)
@@ -88,6 +89,46 @@ public static class DbSeeder
         };
 
         context.ParticipantProfiles.Add(profile);
+        context.SaveChanges();
+    }
+
+    private static void SeedSpeakers(AppDbContext context)
+    {
+        var speakers = new List<Speaker>
+        {
+            new Speaker
+            {
+                SpeakerId = 1,
+                Name = "Jan",
+                Surname = "Kowalski",
+                Company = "New Tech",
+                JobTitle = "Software Developer",
+                ShortBio = "Programista aplikacji webowych",
+                CreatedAt = DateTime.UtcNow
+            },
+            new Speaker
+            {
+                SpeakerId = 2,
+                Name = "Adam",
+                Surname = "Kowalski",
+                Company = "Old Tech",
+                JobTitle = "Software Engineer",
+                ShortBio = "Specjalista .NET",
+                CreatedAt = DateTime.UtcNow
+            },
+            new Speaker
+            {
+                SpeakerId = 3,
+                Name = "Katarzyna",
+                Surname = "Nowak",
+                Company = "New Tech",
+                JobTitle = "Team lead",
+                ShortBio = "Zarządza zespołem",
+                CreatedAt = DateTime.UtcNow
+            }
+        };
+
+        context.Speakers.AddRange(speakers);
         context.SaveChanges();
     }
 }

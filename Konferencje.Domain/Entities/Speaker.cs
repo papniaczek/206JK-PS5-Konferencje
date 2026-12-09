@@ -14,4 +14,6 @@ public class Speaker : BaseEntity
     [Required][MaxLength(40)] public string JobTitle  { get; set; } = string.Empty;
    
     [Required][MaxLength(200)] public string ShortBio { get; set; } = string.Empty;
+
+    [Required][MaxLength(40)] public string Company { get; set; } = string.Empty;
 }

@@ -1,0 +1,47 @@
+@model List<Konferencje.Domain.Entities.Speaker>
+@{
+    ViewData["Title"] = "Prelegenci";
+}
+
+<h1 class="mb-4">Prelegenci</h1>
+
+<form asp-action="Index" method="get" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <input type="text"
+               name="query"
+               value="@ViewBag.Query"
+               class="form-control"
+               placeholder="Szukaj po imieniu, nazwisku lub firmie..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Szukaj</button>
+        @if (!string.IsNullOrWhiteSpace(ViewBag.Query as string))
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary">Wyczyść</a>
+        }
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Brak prelegentów spełniających kryteria wyszukiwania.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var speaker in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@speaker.Name @speaker.Surname</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">
+                            @speaker.JobTitle – @speaker.Company
+                        </h6>
+                        <p class="card-text">@speaker.ShortBio</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

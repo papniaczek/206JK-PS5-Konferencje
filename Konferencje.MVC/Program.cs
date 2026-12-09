@@ -2,6 +2,8 @@ using Konferencje.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Konferencje.Infrastructure.Persistence.Seeders;
+using Konferencje.Application.Interfaces;
+using Konferencje.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +16,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         )
     )
 );
+
+builder.Services.AddScoped<ISpeakerService, SpeakerService>();
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>

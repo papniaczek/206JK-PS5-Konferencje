@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <ItemGroup>
+      <ProjectReference Include="..\Konferencje.Application\Konferencje.Application.csproj" />
       <ProjectReference Include="..\Konferencje.Domain\Konferencje.Domain.csproj" />
     </ItemGroup>
 
