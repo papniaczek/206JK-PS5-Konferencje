@@ -1,4 +1,6 @@
+using Konferencje.Application.Interfaces;
 using Konferencje.Infrastructure.Persistence;
+using Konferencje.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Konferencje.Infrastructure.Persistence.Seeders;
@@ -19,6 +21,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     )
 );
 
+builder.Services.AddScoped<IEventService, EventService>();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
